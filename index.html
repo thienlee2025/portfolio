@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiên Lê Văn — Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#ffffff; --text:#1d1d1f; --muted:#6b6b6b; --purple:#8e78c8; --purple-2:#b398e9; --chip:#f7edf9;
+      --radius:18px; --shadow:0 10px 30px rgba(27, 15, 71, .07);
+    }
+    /* hiệu ứng mượt khi đổi theme */
+html, body, section, .card, header { transition: background .25s ease, color .25s ease, border-color .25s ease; }
+
+/* nút công tắc */
+.theme-toggle{
+  border:1px solid #e6e1ff; border-radius:999px; padding:6px 10px; background:#fff; cursor:pointer;
+}
+
+/* ==== DARK THEME ==== */
+:root[data-theme="dark"]{
+  /* bạn đang dùng các biến này trong site, chỉ cần override */
+  --bg:#0f1115;
+  --text:#eaeaf0;
+  --muted:#a6a6b3;
+  --purple:#9f8cff;
+  --purple-2:#bba6ff;
+  --chip:#2a2440;
+
+  /* thêm vài biến “tông nền” phụ nếu cần */
+  --card-bg:#161922;
+  --border:#2b2f3a;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+/* áp dụng cho các khối sử dụng màu nền/viền tĩnh */
+:root[data-theme="dark"] body{ background:var(--bg); color:var(--text); }
+:root[data-theme="dark"] header{ background:rgba(15,17,21,.7); border-bottom:1px solid var(--border); }
+:root[data-theme="dark"] .card{ background:var(--card-bg); border-color:var(--border); }
+:root[data-theme="dark"] input, 
+:root[data-theme="dark"] textarea{ background:#0f1115; color:var(--text); border-color:var(--border); }
+:root[data-theme="dark"] .btn{ background:#1a1f2b; color:var(--text); border-color:var(--border); }
+:root[data-theme="dark"] .btn.primary{ background:var(--purple); color:#fff; border-color:transparent; }
+:root[data-theme="dark"] .icon{ background:#1a1628; border-color:#2b2440; }
+:root[data-theme="dark"] #chatBox { background: var(--card-bg); }
+:root[data-theme="dark"] .chat-header { background: var(--purple); }
+:root[data-theme="dark"] .chat-body { color: var(--text); }
+:root[data-theme="dark"] .chat-body .bot-msg { background: #241f38; }
+:root[data-theme="dark"] .chat-body .user-msg { background: #20242f; color: var(--text); }
+:root[data-theme="dark"] .chat-input { border-top: 1px solid var(--border); }
+:root[data-theme="dark"] .chat-input input { background: #0f1115; color: var(--text); }
+
+
+/* phần Skills đang dùng gradient → dùng biến để đổi theo theme */
+:root{
+  --skills-grad1:#7c67c6;
+  --skills-grad2:#a18de6;
+}
+.skills{ background:linear-gradient(180deg,var(--skills-grad1) 0%,var(--skills-grad2) 100%); color:#fefefe; }
+
+:root[data-theme="dark"]{
+  --skills-grad1:#3a2e70;
+  --skills-grad2:#5b49a6;
+}
+
+/* Testimonial block (nếu bạn đã đổi sang .testimonial) */
+:root[data-theme="dark"] .testimonial{ background:var(--card-bg); }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:inherit;text-decoration:none}
+   .wrap {
+  max-width: 100%;  /* chiếm hết chiều rộng */
+  padding: 0 40px;  /* giữ khoảng cách an toàn hai bên */
+}
+
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #eee}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-family:"Playfair Display",serif;font-size:28px;color:var(--purple);}
+    .brand a{color:inherit;text-decoration:none}
+    .menu{display:flex;gap:24px;align-items:center}
+    .menu a{padding:8px 10px;border-radius:10px}
+    .menu a:hover{background:#f5f2ff}
+    .lang-toggle{border:1px solid #e6e1ff;border-radius:999px;padding:6px 10px;background:#fff;cursor:pointer}
+
+    /* Sections spacing */
+    section{padding:120px 0}
+    @media (max-width:640px){
+      section{padding:90px 0} /* thu gọn chút trên mobile */
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:80vh}
+    .avatar{background:linear-gradient(160deg,#f1e9ff,#ffeefe);border-radius:200px;border:10px solid #fff;box-shadow:var(--shadow);overflow:hidden}
+    .avatar img{display:block;width:100%;height:auto}
+    .kicker{color:var(--muted);margin:6px 0 10px}
+    h1{font-family:"Playfair Display",serif;font-size:54px;line-height:1.08;color:#6f5db6;margin:0 0 8px}
+    .subtitle{font-size:18px;color:#5f5f6f}
+    .cta{margin-top:24px;display:flex;gap:14px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid #e7defc;background:#fff;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.primary{background:var(--purple);color:#fff;border-color:var(--purple)}
+    .socials{margin-top:18px;display:flex;gap:14px}
+    .icon{height:40px;width:40px;display:grid;place-items:center;border-radius:999px;background:#faf7ff;border:1px solid #efe9ff}
+    .icon i{font-size:18px;line-height:1}
+
+    /* Titles */
+    h2.title{
+  font-family:"Playfair Display",serif;
+  font-size:36px;
+  text-align:center;
+  color:#6f5db6;
+  margin:60px 0 12px; /* tăng top 60px để đẩy tiêu đề xuống xa hơn */
+}
+
+/* Nút gửi trong form chỉ giãn theo chữ, không full hàng grid */
+#contact form .btn.primary{
+  width: auto;
+  justify-self: start;   /* tránh grid kéo giãn */
+  padding: 10px 16px;    /* có thể tinh chỉnh */
+}
+
+/* Nút nổi */
+#chatBtn {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 55px; height: 55px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+/* Hộp chat */
+#chatBox {
+  position: fixed;
+  bottom: 85px; right: 20px;
+  width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  font-size: 14px;
+}
+
+.chat-header {
+  background: var(--purple);
+  color: #fff;
+  padding: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.chat-header span {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.chat-body {
+  padding: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.chat-body .bot-msg {
+  background: #f5f2ff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.chat-body .user-msg {
+  background: #e8e8e8;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+.chat-input input {
+  flex: 1; border: none; padding: 8px; outline: none;
+}
+.chat-input button {
+  border: none; background: var(--purple); color: #fff;
+  padding: 0 14px; cursor: pointer;
+}
+
+
+#contact {
+  margin-bottom: 120px; /* thêm khoảng cách dưới riêng cho Contact */
+}
+#office {
+  margin-bottom: 80px; /* tạo khoảng cách với footer */
+}
+
+   .title-bar{
+  width:90px;
+  height:4px;
+  background:var(--purple-2);
+  margin:12px auto 40px; /* bỏ margin-top, chỉ giữ khoảng cách xuống dưới */
+  border-radius:99px;
+}
+
+
+    /* About */
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0 24px}
+    .card{background:#fff;border:1px solid #eee;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+    /* Skills */
+    .skills{background:linear-gradient(180deg,#7c67c6 0%,#a18de6 100%);color:#fefefe}
+    .skills-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));  /* 2 cột */
+      grid-template-rows: repeat(2, 1fr);               /* 2 hàng cao bằng nhau */
+      gap:28px;
+      align-items:stretch;
+      justify-items:stretch;
+    }
+    .skill-card{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: inline-block;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+    .chip{
+      display:inline-block;background:var(--chip);color:#6b47b6;
+      padding:6px 10px;border-radius:999px;margin:6px 6px 0 0;white-space:nowrap
+    }
+
+    /* Services (video) */
+    .video{display:grid;grid-template-columns:1fr;max-width:900px;margin:0 auto}
+    .video iframe{width:100%;height:480px;border:0;border-radius:16px;box-shadow:var(--shadow)}
+
+    /* Portfolio */
+    .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cột */
+  gap: 32px; /* tăng khoảng cách giữa ảnh */
+}
+
+.grid img {
+  width: 100%;
+  height: 280px;       /* ép chiều cao đồng đều (có thể tăng/giảm) */
+  object-fit: cover;   /* cắt ảnh vừa khung */
+  border-radius: 18px; /* bo góc mềm hơn */
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.grid img:hover {
+  transform: scale(1.05); /* hiệu ứng hover */
+}
+
+/* Lightbox overlay */
+/* Ẩn mặc định */
+.lightbox{
+  display: none;                  /* CHỈ để dòng này, bỏ display:flex trước đó */
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Khi mở, thêm class .open */
+.lightbox.open{
+  display: flex;
+}
+
+.lightbox img{
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,.6);
+}
+
+/* nút đóng (dấu X) */
+.lightbox::after{
+  content: "✕";
+  position: absolute;
+  top: 20px; right: 30px;
+  font-size: 32px; color: #fff; cursor: pointer;
+}
+
+
+
+
+    .testi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cột */
+  gap: 28px;
+}
+
+.testimonial {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.testimonial .avatar {
+  width: 70px;      /* ép cùng size */
+  height: 70px;
+  border-radius: 50%; 
+  object-fit: cover; /* cắt ảnh vừa khung */
+  flex-shrink: 0;   /* không co lại */
+  border: 2px solid var(--purple);
+}
+
+.testimonial .text {
+  flex: 1;
+}
+
+.testimonial p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.testimonial cite {
+  font-style: italic;
+  color: var(--muted);
+}
+
+    /* Testimonials */
+    .testi{background:#ffeefe}
+    .testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    blockquote{background:#fff;border-left:6px solid var(--purple);margin:0;padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    cite{display:block;margin-top:12px;color:#6b6b6b}
+
+    /* Contact */
+    form{display:grid;gap:14px}
+    input,textarea{padding:12px 14px;border:1px solid #e2def5;border-radius:12px;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Office */
+    .office{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center}
+    .map iframe{width:100%;height:360px;border:0;border-radius:16px;box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{padding:30px 0;border-top:1px solid #eee;color:#6b6b6b;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero,.about,.testi-grid,.office{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      h1{font-size:42px}
+    }
+    @media (max-width:840px){
+      .skills-grid{ grid-template-columns:1fr; grid-template-rows:none; }
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <!-- Logo: click để reset trang -->
+      <div class="brand">
+        <a href="index.html" title="Home">LVT</a>
+      </div>
+      <nav class="menu">
+        <a href="#home" data-i18n="nav.home">Trang Chủ</a>
+        <a href="#about" data-i18n="nav.about">Giới Thiệu</a>
+        <a href="#skills" data-i18n="nav.services">Dịch Vụ</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">Dự Án</a>
+        <a href="#contact" data-i18n="nav.contact">Liên Hệ</a>
+        <button class="lang-toggle" id="langBtn" title="VI/EN">VI</button>
+        <button class="theme-toggle" id="themeBtn" title="Dark/Light">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero wrap" aria-label="Hero">
+    <div class="avatar">
+      <img src="user1.jpg" alt="avatar" loading="eager" />
+    </div>
+    <div>
+      <div class="kicker" data-i18n="hero.kicker">Xin chào! Tôi là</div>
+      <h1 id="yourName">LÊ VĂN THIÊN</h1>
+      <div class="subtitle" data-i18n="hero.role">FULLSTACK DEVELOPER</div>
+      <div class="title-bar" style="margin-left:0"></div>
+
+      <div class="cta">
+        <a href="#about" class="btn" data-i18n="hero.aboutBtn"><i class="fa-regular fa-user"></i> Giới thiệu</a>
+        <a id="downloadCV" class="btn primary" href="CV-LEVANTHIEN.pdf" download="LeVanThien_CV.pdf">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span data-i18n="hero.cvBtn">Tải CV</span>
+        </a>
+      </div>
+
+      <div class="socials">
+        <a class="icon" href="https://facebook.com/thieen.leevawn" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a class="icon" href="https://instagram.com/thieen.leevawn" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a class="icon" href="https://www.linkedin.com/in/văn-thiên-lê-6b25b2332/" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a class="icon" href="https://github.com/thienlee2025" target="_blank" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap">
+    <h2 class="title" data-i18n="about.title">About Me</h2>
+    <div class="title-bar"></div>
+    <div class="about">
+      <div>
+        <p data-i18n="about.desc">
+          Frontend developer, I create web pages with UI/UX user interface, I have years of experience and many clients are happy with the projects carried out.
+        </p>
+        <div class="stats">
+          <div class="card"><strong>3+</strong><br><span data-i18n="about.years">Years Working</span></div>
+          <div class="card"><strong>20+</strong><br><span data-i18n="about.projects">Projects</span></div>
+          <div class="card"><strong>50+</strong><br><span data-i18n="about.clients">Clients</span></div>
+        </div>
+        <a href="#contact" class="btn" data-i18n="about.contactBtn"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+      </div>
+      <div class="card">
+        <img src="user2.jpg" alt="About photo" style="width:100%;border-radius:12px" loading="lazy"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills / Abilities -->
+  <section id="skills" class="skills">
+    <div class="wrap">
+      <h2 class="title" style="color:#fff" data-i18n="skills.title">My Experience</h2>
+      <div class="title-bar" style="background:#fff;opacity:.6"></div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="chip">HTML5, CSS3, JavaScript (ES6+) — Advanced</div>
+          <div class="chip">ReactJS & Next.js — Intermediate</div>
+          <div class="chip">TailwindCSS, Bootstrap — Advanced</div>
+          <div class="chip">Responsive Design & UI/UX Basics — Intermediate</div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Backend</h3>
+          <div class="chip">Node.js & Express.js — Advanced</div>
+          <div class="chip">PHP & Laravel — Intermediate</div>
+          <div class="chip">RESTful API & GraphQL — Advanced</div>
+          <div class="chip">WebSocket / Real-time Communication — Intermediate</div>
+          <div class="chip">Authentication & Authorization (JWT, OAuth) — Intermediate</div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Database</h3>
+          <div class="chip">MySQL — Advanced</div>
+          <div class="chip">MongoDB — Advanced</div>
+          <div class="chip">PostgreSQL — Basic</div>
+          <div class="chip">Database Design & Optimization — Intermediate</div>
+          <div class="chip">ORM (Sequelize, Mongoose) — Intermediate</div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Tools & Others</h3>
+          <div class="chip">Git & GitHub / GitLab — Advanced</div>
+          <div class="chip">Docker & Containerization — Intermediate</div>
+          <div class="chip">AWS (EC2, S3, Lambda) — Basic</div>
+          <div class="chip">Firebase (Auth, Firestore, Hosting) — Intermediate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (video) -->
+  <section id="services" class="wrap">
+    <h2 class="title" data-i18n="services.title">What I Offer</h2>
+    <div class="title-bar"></div>
+    <p style="text-align:center;color:var(--muted)" data-i18n="services.kicker">I have years of experience and many clients are happy with the projects carried out</p>
+    <div class="video">
+      <iframe id="ytFrame"
+        src="https://www.youtube.com/embed/wJDtkILuk9Q" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="wrap">
+  <h2 class="title" data-i18n="portfolio.title">Recent Works</h2>
+  <div class="title-bar"></div>
+  <div class="grid">
+    <img src="work1.png" alt="Project 1" class="zoomable">
+    <img src="work2.png" alt="Project 2" class="zoomable">
+    <img src="work3.png" alt="Project 3" class="zoomable">
+    <img src="work4.png" alt="Project 4" class="zoomable">
+    <img src="work5.png" alt="Project 5" class="zoomable">
+    <img src="work6.png" alt="Project 6" class="zoomable">
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <img src="" alt="Preview">
+</div>
+
+
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testi">
+    <div class="wrap">
+      <h2 class="title" data-i18n="testi.title">Testimonials</h2>
+      <div class="title-bar" style="background:#caa8ff"></div>
+      <div class="testi-grid">
+  <div class="testimonial">
+    <img src="avatar1.jpg" alt="Clarice Turner" class="avatar">
+    <div class="text">
+      <p>“Every day, they strive to improve their service with the perfect balance of technology and creativity. The process was smooth, and I always felt heard.”</p>
+      <cite>— Clarice Turner</cite>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="avatar2.jpg" alt="Brian Moten" class="avatar">
+    <div class="text">
+      <p>“Great eye for design and always on time. They exceeded expectations in both creativity and execution.”</p>
+      <cite>— Brian Moten</cite>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="avatar3.jpg" alt="Joyce Gould" class="avatar">
+    <div class="text">
+      <p>“Fast, friendly, and effective. The project not only met but went beyond our expectations.”</p>
+      <cite>— Joyce Gould</cite>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="avatar4.jpg" alt="Sharon Roddy" class="avatar">
+    <div class="text">
+      <p>“Communication was crisp and results were excellent. They transformed vague ideas into a polished solution.”</p>
+      <cite>— Sharon Roddy</cite>
+    </div>
+  </div>
+</div>
+
+</div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="wrap">
+    <h2 class="title" data-i18n="contact.title">Contact Me</h2>
+    <div class="title-bar"></div>
+    <div class="about">
+      <div class="card">
+        <img src="user3.jpg" alt="Contact" style="width:100%;border-radius:12px" loading="lazy"/>
+      </div>
+      <div>
+        <form id="contactForm">
+          <input id="name" name="name" placeholder="Name*" required />
+          <input id="email" type="email" name="email" placeholder="Your email*" required />
+          <textarea id="message" name="message" placeholder="Note*" required></textarea>
+          <button class="btn primary" type="submit" data-i18n="contact.send">Send</button>
+        </form>
+        <p id="formMsg" style="margin-top:10px;color:var(--muted)"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office / Map -->
+  <section id="office" class="office wrap">
+    <div>
+      <h2 class="title" data-i18n="office.title">Văn Phòng Của Tôi</h2>
+      <div class="title-bar"></div>
+      <p><strong>3721 Single Street</strong><br/>Quincy, MA 02169</p>
+      <p><strong data-i18n="office.hoursTitle">Giờ làm việc</strong><br/>Mon–Fri, 9am–6pm</p>
+      <p><strong data-i18n="office.contactTitle">Liên hệ</strong><br/>123-456-7890<br/>levanthien.dev@gmail.com</p>
+      <div class="socials">
+        <a class="icon" href="https://facebook.com/thieen.leevawn" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a class="icon" href="https://instagram.com/thieen.leevawn" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a class="icon" href="https://www.linkedin.com/in/văn-thiên-lê-6b25b2332/" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a class="icon" href="https://github.com/thienlee2025" target="_blank" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.7336427539317!2d105.81945457503077!3d21.04310138735914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7fe1d7ec4b%3A0x2f1a6f5b9d9b1ee!2zSG_DoG5nIEPhuqNuZyBLaW0gLSBIw6AgTuG7mWkgKFBhcmsgVGFtIE5n4buvbik!5e0!3m2!1svi!2svi!4v1715740400000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> <span id="footerName">Lê Văn Thiên</span>. All rights reserved.
+  </footer>
+
+  <script>
+    // ==== EDITABLE SETTINGS ====
+    const settings = {
+      yourName: 'LÊ VĂN THIÊN',
+      footerName: 'Lê Văn Thiên',
+      cvUrl: 'CV-LEVANTHIEN.pdf',                 // CV cùng thư mục với index.html
+      contactEmail: 'levanthien.dev@gmail.com',   // email nhận liên hệ
+      youtubeId: 'wJDtkILuk9Q'                    // ID YouTube
+    };
+
+    // Áp dụng tên và năm
+    document.getElementById('yourName').textContent = settings.yourName;
+    document.getElementById('footerName').textContent = settings.footerName;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nút tải CV (vẫn song ngữ)
+    const cvBtn = document.getElementById('downloadCV');
+    cvBtn.href = settings.cvUrl;
+    cvBtn.setAttribute('download', settings.yourName.replaceAll(' ','_') + '_CV');
+
+    // Lấy lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+// CHỈ gán sự kiện cho ảnh có class .zoomable trong portfolio
+document.querySelectorAll('#portfolio .zoomable').forEach(img=>{
+  img.addEventListener('click', ()=>{
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');     // mở lightbox
+  });
+});
+
+// Đóng khi click nền hoặc nút X
+lightbox.addEventListener('click', (e)=>{
+  if(e.target !== lightboxImg){
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+});
+
+// Đóng bằng ESC
+window.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') {
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+});
+
+
+
+    // Cập nhật YouTube
+    const yt = document.getElementById('ytFrame');
+    yt.src = 'https://www.youtube.com/embed/' + settings.youtubeId;
+
+    // Ngôn ngữ VI/EN
+    const i18n = {
+      vi: {
+        'nav.home':'Trang Chủ','nav.about':'Giới Thiệu','nav.services':'Dịch Vụ','nav.portfolio':'Dự Án','nav.contact':'Liên Hệ',
+        'hero.kicker':'Xin chào! Tôi là','hero.role':'LẬP TRÌNH VIÊN FULLSTACK','hero.aboutBtn':'Giới thiệu','hero.cvBtn':'Tải CV',
+        'about.title':'Về Tôi','about.desc':'Tôi là Fullstack Developer, chuyên xây dựng ứng dụng web từ Frontend đến Backend. Tôi có kinh nghiệm trong nhiều dự án thực tế, đem lại giải pháp tối ưu và hiệu quả cho khách hàng.',
+        'about.years':'Năm kinh nghiệm','about.projects':'Dự án','about.clients':'Khách hàng','about.contactBtn':'Liên hệ tôi',
+        'skills.title':'Kinh Nghiệm & Kỹ Năng',
+        'services.title':'Dịch Vụ Của Tôi','services.kicker':'Tôi có nhiều năm kinh nghiệm và được nhiều khách hàng tin tưởng.',
+        'portfolio.title':'Dự Án Gần Đây','testi.title':'Khách hàng nói gì',
+        'contact.title':'Liên Hệ','contact.send':'Gửi',
+        'office.title':'Văn Phòng Của Tôi','office.hoursTitle':'Giờ làm việc','office.contactTitle':'Liên hệ'
+      },
+      en: {
+        'nav.home':'Home','nav.about':'About','nav.services':'Services','nav.portfolio':'Portfolio','nav.contact':'Contact',
+        'hero.kicker':'Hello! I am','hero.role':'FULLSTACK DEVELOPER','hero.aboutBtn':'About','hero.cvBtn':'Download CV',
+        'about.title':'About Me','about.desc':'I am a Fullstack Developer specializing in building web applications from Frontend to Backend. I have hands-on experience in multiple real-world projects, delivering optimized and efficient solutions for clients.',
+        'about.years':'Years Working','about.projects':'Projects','about.clients':'Clients','about.contactBtn':'Contact Me',
+        'skills.title':'My Experience',
+        'services.title':'What I Offer','services.kicker':'I have years of experience and many happy clients.',
+        'portfolio.title':'Recent Works','testi.title':'Testimonials',
+        'contact.title':'Contact Me','contact.send':'Send',
+        'office.title':'My Office','office.hoursTitle':'Working Hours','office.contactTitle':'Contact'
+      }
+    };
+
+    const langBtn = document.getElementById('langBtn');
+    let currentLang = 'vi';
+    function applyLang(lang){
+      currentLang = lang; langBtn.textContent = lang.toUpperCase();
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+    }
+    langBtn.addEventListener('click',()=>applyLang(currentLang==='vi'?'en':'vi'));
+    applyLang('vi');
+
+    // Contact form: ưu tiên EmailJS nếu có cấu hình, nếu không dùng mailto
+    const EMAILJS_PUBLIC_KEY = '';
+    const EMAILJS_SERVICE_ID = '';
+    const EMAILJS_TEMPLATE_ID = '';
+
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msg = document.getElementById('formMsg');
+
+      if(EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID){
+        try{
+          if(!window.emailjs){
+            await new Promise((res,rej)=>{
+              const s=document.createElement('script');
+              s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+              s.onload=res; s.onerror=rej; document.body.appendChild(s);
+            });
+          }
+          emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            from_name: name, from_email: email, message: message
+          });
+          msg.textContent = currentLang==='vi' ? 'Đã gửi! Cảm ơn bạn.' : 'Sent! Thank you.';
+          form.reset();
+        }catch(err){
+          msg.textContent = (currentLang==='vi' ? 'Gửi lỗi, đang mở email…' : 'Send failed, opening email…');
+          window.location.href = `mailto:${settings.contactEmail}?subject=Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+        }
+      } else {
+        window.location.href = `mailto:${settings.contactEmail}?subject=Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+        msg.textContent = currentLang==='vi' ? 'Đang mở ứng dụng email…' : 'Opening your email app…';
+      }
+    });
+  </script>
+  <script>
+  // ——— Theme Toggle ———
+  const themeBtn = document.getElementById('themeBtn');
+
+  // đặt theme
+  function setTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    // icon nút
+    themeBtn.textContent = (theme === 'dark') ? '☀️' : '🌙';
+    themeBtn.title = (theme === 'dark') ? 'Chuyển sáng' : 'Chuyển tối';
+  }
+
+  // khởi động: ưu tiên localStorage, nếu chưa có thì theo system
+  (function initTheme(){
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+  })();
+
+  // toggle khi bấm
+  themeBtn.addEventListener('click', ()=>{
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+  
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const chatBtn = document.getElementById("chatBtn");
+  const chatBox = document.getElementById("chatBox");
+  const closeChat = document.getElementById("closeChat");
+  const sendBtn = document.getElementById("sendBtn");
+  const userInput = document.getElementById("userInput");
+  const chatMessages = document.getElementById("chatMessages");
+
+  chatBtn.onclick = ()=> chatBox.style.display = "flex";
+  closeChat.onclick = ()=> chatBox.style.display = "none";
+
+  sendBtn.onclick = ()=> {
+    const text = userInput.value.trim();
+    if (text){
+      const div = document.createElement("div");
+      div.className = "user-msg";
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      userInput.value = "";
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  };
+});
+</script>
+
+
+<!-- Nút ChatGPT nổi -->
+<div id="chatBtn">💬</div>
+
+<!-- Hộp chat -->
+<div id="chatBox">
+  <div class="chat-header">
+    <strong>ChatGPT</strong>
+    <span id="closeChat">&times;</span>
+  </div>
+  <div class="chat-body" id="chatMessages">
+    <div class="bot-msg">Xin chào 👋! Chào mừng bạn đến website của Thiên.<br>Bạn có muốn đặt câu hỏi gì không?</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Nhập câu hỏi..." />
+    <button id="sendBtn">Gửi</button>
+  </div>
+</div>
+
+</body>
+</html>
